@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens nolai.id — diambil dari logo (biru pita + oranye tiket)
+   Ubah nilai di sini untuk mengganti identitas visual seluruh aplikasi.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Netral */
+  --color-paper: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-line: #e1e6f0;
+  --color-muted: #64708a;
+  --color-ink: #0f1d4c; /* navy wordmark "nolai" */
+
+  /* Biru utama (pita huruf N) */
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dce6ff;
+  --color-brand-200: #b9ccff;
+  --color-brand-500: #2f62e6;
+  --color-brand-600: #1f4fd0;
+  --color-brand-700: #183fa8;
+  --color-brand-900: #0f1d4c;
+
+  /* Oranye aksen (tiket & ".id") */
+  --color-accent-50: #fff3ea;
+  --color-accent-100: #ffe2cc;
+  --color-accent-400: #f5934f;
+  --color-accent-500: #ee7a2f;
+  --color-accent-600: #d9621a;
+
+  /* Status */
+  --color-success: #12976a;
+  --color-warning: #c98300;
+  --color-danger: #d4433a;
+  --color-info: #2f62e6;
+
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-soft: 0 1px 2px rgb(15 29 76 / 0.04), 0 10px 28px -14px rgb(15 29 76 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+  ::selection {
+    @apply bg-accent-400 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+/* Judul gaya "sport": miring tebal seperti wordmark logo */
+@utility display {
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Garis kecepatan oranye seperti di materi Instagram */
+@utility speed-lines {
+  background-image:
+    linear-gradient(90deg, transparent, var(--color-accent-500)),
+    linear-gradient(90deg, transparent, var(--color-accent-500)),
+    linear-gradient(90deg, transparent, var(--color-accent-500));
+  background-size: 100% 3px, 75% 3px, 50% 3px;
+  background-position: right 0, right 8px, right 16px;
+  background-repeat: no-repeat;
+}
