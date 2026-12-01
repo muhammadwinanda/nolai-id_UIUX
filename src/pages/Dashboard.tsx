@@ -28,7 +28,12 @@ export default function Dashboard() {
     return (
       <div className="mx-auto max-w-lg py-16 text-center">
         <h1 className="display text-3xl">Belum ada event</h1>
-        <p className="mt-3 text-muted">Buat event pertama Anda lewat API/dasbor admin, lalu atur kategori, harga, dan formulir pendaftaran.</p>
+        <p className="mt-3 text-muted">Buat event pertama Anda, lalu atur kategori, harga, dan formulir pendaftaran sebelum diterbitkan.</p>
+        {ctx.can('org.events', 'C') && ctx.org.status !== 'suspended' && (
+          <Link to="/app/event/baru" className="mt-6 inline-flex h-10 items-center gap-2 rounded-xl bg-brand-600 px-5 text-sm font-bold text-white hover:bg-brand-700">
+            Buat event
+          </Link>
+        )}
       </div>
     )
   }

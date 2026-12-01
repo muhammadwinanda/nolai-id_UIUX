@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router'
-import { ClipboardList, ExternalLink, LayoutTemplate, Megaphone } from 'lucide-react'
+import { ClipboardList, ExternalLink, LayoutTemplate, Megaphone, Plus, Settings2 } from 'lucide-react'
 import { Badge, Button, Card } from '@/components/ui'
 import { tanggal } from '@/lib/format'
 import type { OrganizerEvent } from '@/lib/types'
@@ -27,7 +27,14 @@ export default function Events() {
   return (
     <div className="mx-auto max-w-6xl">
       <p className="text-sm text-muted">{ctx.org.name}</p>
-      <h1 className="display mt-1 text-3xl">Event saya</h1>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <h1 className="display text-3xl">Event saya</h1>
+        {ctx.can('org.events', 'C') && ctx.org.status !== 'suspended' && (
+          <Link to="/app/event/baru" className="ml-auto">
+            <Button icon={<Plus className="size-4" />}>Buat event</Button>
+          </Link>
+        )}
+      </div>
       <Card className="mt-6 overflow-hidden p-0">
         {ctx.events.length ? (
           <div className="overflow-x-auto">
@@ -47,7 +54,9 @@ export default function Events() {
                   return (
                     <tr key={e.id} className={e.id === ctx.event?.id ? 'bg-brand-50/50' : 'hover:bg-paper/60'}>
                       <td className="px-6 py-4">
-                        <p className="font-semibold">{e.name}</p>
+                        <Link to={`/app/event/${e.id}`} onClick={() => ctx.setEventId(e.id)} className="font-semibold hover:text-brand-600 hover:underline">
+                          {e.name}
+                        </Link>
                         <p className="text-xs text-muted">{e.region ?? '—'}</p>
                       </td>
                       <td className="px-6 py-4">{tanggal(e.startAt, { dateStyle: 'medium' })}</td>
@@ -71,6 +80,9 @@ export default function Events() {
                       </td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex justify-end gap-2">
+                          <Link to={`/app/event/${e.id}`} onClick={() => ctx.setEventId(e.id)} title="Kelola event" aria-label={`Kelola — ${e.name}`} className="grid size-8 place-items-center rounded-lg text-muted hover:bg-ink/5 hover:text-ink">
+                            <Settings2 className="size-4" />
+                          </Link>
                           {shortcuts.map(({ to, label, icon: Icon }) => (
                             <button
                               key={to}
@@ -105,7 +117,14 @@ export default function Events() {
             </table>
           </div>
         ) : (
-          <p className="p-6 text-muted">Belum ada event.</p>
+          <div className="flex flex-col items-center gap-3 p-10 text-center">
+            <p className="text-muted">Belum ada event.</p>
+            {ctx.can('org.events', 'C') && ctx.org.status !== 'suspended' && (
+              <Link to="/app/event/baru">
+                <Button icon={<Plus className="size-4" />}>Buat event pertama</Button>
+              </Link>
+            )}
+          </div>
         )}
       </Card>
     </div>

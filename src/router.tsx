@@ -12,6 +12,7 @@ import PageBuilder from '@/pages/app/PageBuilder'
 import Balance from '@/pages/app/Balance'
 import Checkin from '@/pages/app/Checkin'
 import Documents from '@/pages/app/Documents'
+import { ManageEvent, NewEvent } from '@/pages/app/EventEditor'
 import Events from '@/pages/app/Events'
 import Participants from '@/pages/app/Participants'
 import Settings from '@/pages/app/Settings'
@@ -49,6 +50,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'event', element: <Events /> },
+      { path: 'event/baru', element: <NewEvent /> },
+      { path: 'event/:eventId', element: <ManageEvent /> },
       { path: 'halaman', element: <PageBuilder /> },
       { path: 'formulir', element: <FormBuilder /> },
       { path: 'iklan', element: <Ads /> },
